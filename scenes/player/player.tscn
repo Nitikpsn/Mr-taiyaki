@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://it46rurb4lg0"]
+
+[ext_resource type="Script" uid="uid://bvdbmbid2hlsr" path="res://scripts/player/player.gd" id="1_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(29, 24.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
+size = Vector2(82, 65)
+
+[node name="Player" type="CharacterBody2D" unique_id=1536695334]
+position = Vector2(-1, 1)
+script = ExtResource("1_player")
+speed = null
+
+[node name="Body" type="ColorRect" parent="." unique_id=148784107]
+offset_left = -12.0
+offset_top = -25.0
+offset_right = 20.0
+offset_bottom = 11.0
+color = Color(0.2, 0.6, 1, 1)
+
+[node name="DirectionIndicator" type="ColorRect" parent="." unique_id=1150154967]
+offset_left = -4.0
+offset_top = 11.0
+offset_right = 5.0
+offset_bottom = 21.0
+color = Color(1, 0.9, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2030106731]
+position = Vector2(5, 0)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="InteractZone" type="Area2D" parent="." unique_id=475495245]
+position = Vector2(95, -7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=1793796375]
+position = Vector2(-152, 18)
+shape = SubResource("RectangleShape2D_interact")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=213656318]
+position = Vector2(-1, 23)
