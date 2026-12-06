@@ -1,0 +1,341 @@
+[gd_scene format=3 uid="uid://bi652gpxv6"]
+
+[ext_resource type="PackedScene" uid="uid://it46rurb4lg0" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://cv37w1xtu0p3t" path="res://scenes/world/interactable_sign.tscn" id="2_sign"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtop"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wside"]
+size = Vector2(16, 148)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shop"]
+size = Vector2(96, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter"]
+size = Vector2(40, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_milk"]
+size = Vector2(56, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fence"]
+size = Vector2(80, 4)
+
+[node name="TestMap" type="Node2D" unique_id=1221009101]
+
+[node name="Ground" type="ColorRect" parent="." unique_id=1154379938]
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.34, 0.56, 0.32, 1)
+
+[node name="PathShopToFarm" type="ColorRect" parent="." unique_id=153653978]
+offset_left = 136.0
+offset_top = 72.0
+offset_right = 184.0
+offset_bottom = 164.0
+color = Color(0.72, 0.62, 0.42, 1)
+
+[node name="PathToMilk" type="ColorRect" parent="." unique_id=1929602783]
+offset_left = 184.0
+offset_top = 96.0
+offset_right = 280.0
+offset_bottom = 120.0
+color = Color(0.72, 0.62, 0.42, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ShopArea" type="ColorRect" parent="." unique_id=1171983680]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 136.0
+offset_bottom = 80.0
+color = Color(0.58, 0.42, 0.28, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ShopLabel" type="Label" parent="." unique_id=1310079710]
+offset_left = 28.0
+offset_top = 28.0
+offset_right = 132.0
+offset_bottom = 44.0
+text = "SHOP AREA"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ShopInside" type="Label" parent="." unique_id=1005822698]
+offset_left = 28.0
+offset_top = 52.0
+offset_right = 132.0
+offset_bottom = 68.0
+text = "replace with shop art"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="FarmArea" type="ColorRect" parent="." unique_id=1741493814]
+offset_left = 24.0
+offset_top = 104.0
+offset_right = 128.0
+offset_bottom = 164.0
+color = Color(0.52, 0.38, 0.24, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="FarmLabel" type="Label" parent="." unique_id=684272144]
+offset_left = 28.0
+offset_top = 104.0
+offset_right = 124.0
+offset_bottom = 120.0
+text = "FARM AREA"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Plot1" type="ColorRect" parent="." unique_id=468650514]
+offset_left = 32.0
+offset_top = 124.0
+offset_right = 48.0
+offset_bottom = 140.0
+color = Color(0.4, 0.28, 0.16, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Plot2" type="ColorRect" parent="." unique_id=771784889]
+offset_left = 52.0
+offset_top = 124.0
+offset_right = 68.0
+offset_bottom = 140.0
+color = Color(0.4, 0.28, 0.16, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Plot3" type="ColorRect" parent="." unique_id=1069712498]
+offset_left = 72.0
+offset_top = 124.0
+offset_right = 88.0
+offset_bottom = 140.0
+color = Color(0.4, 0.28, 0.16, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Plot4" type="ColorRect" parent="." unique_id=536066072]
+offset_left = 92.0
+offset_top = 124.0
+offset_right = 108.0
+offset_bottom = 140.0
+color = Color(0.4, 0.28, 0.16, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="PlotLabel" type="Label" parent="." unique_id=86217942]
+offset_left = 30.0
+offset_top = 144.0
+offset_right = 110.0
+offset_bottom = 160.0
+text = "farm plots"
+metadata/_edit_use_anchors_ = true
+
+[node name="MilkArea" type="ColorRect" parent="." unique_id=546173186]
+offset_left = 224.0
+offset_top = 32.0
+offset_right = 296.0
+offset_bottom = 80.0
+color = Color(0.55, 0.75, 0.9, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="MilkLabel" type="Label" parent="." unique_id=2136966248]
+offset_left = 228.0
+offset_top = 36.0
+offset_right = 292.0
+offset_bottom = 52.0
+text = "MILK AREA"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MilkHint" type="Label" parent="." unique_id=1061012843]
+offset_left = 228.0
+offset_top = 56.0
+offset_right = 292.0
+offset_bottom = 72.0
+text = "cow spot"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Walls" type="Node2D" parent="." unique_id=1120003903]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=1478347837]
+position = Vector2(160, 8)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/TopWall" unique_id=783396914]
+offset_left = -160.0
+offset_top = -8.0
+offset_right = 160.0
+offset_bottom = 8.0
+color = Color(0.28, 0.22, 0.18, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=176930291]
+shape = SubResource("RectangleShape2D_wtop")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=984057956]
+position = Vector2(160, 172)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/BottomWall" unique_id=2098830495]
+offset_left = -160.0
+offset_top = -8.0
+offset_right = 160.0
+offset_bottom = 8.0
+color = Color(0.28, 0.22, 0.18, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=846177092]
+shape = SubResource("RectangleShape2D_wtop")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1530121653]
+position = Vector2(8, 90)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/LeftWall" unique_id=69326632]
+offset_left = -8.0
+offset_top = -74.0
+offset_right = 8.0
+offset_bottom = 74.0
+color = Color(0.28, 0.22, 0.18, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=2137349215]
+shape = SubResource("RectangleShape2D_wside")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=793514911]
+position = Vector2(312, 90)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/RightWall" unique_id=432295343]
+offset_left = -8.0
+offset_top = -74.0
+offset_right = 8.0
+offset_bottom = 74.0
+color = Color(0.28, 0.22, 0.18, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=2099957600]
+shape = SubResource("RectangleShape2D_wside")
+
+[node name="ShopBuilding" type="StaticBody2D" parent="." unique_id=286738182]
+position = Vector2(80, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShopBuilding" unique_id=1360245773]
+shape = SubResource("RectangleShape2D_shop")
+
+[node name="ShopCounter" type="StaticBody2D" parent="." unique_id=2083267176]
+position = Vector2(80, 84)
+
+[node name="ColorRect" type="ColorRect" parent="ShopCounter" unique_id=1356427929]
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+color = Color(0.7, 0.55, 0.35, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShopCounter" unique_id=1674672078]
+shape = SubResource("RectangleShape2D_counter")
+
+[node name="CounterLabel" type="Label" parent="ShopCounter" unique_id=1399123014]
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+text = "counter"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MilkStand" type="StaticBody2D" parent="." unique_id=1404589716]
+position = Vector2(260, 72)
+
+[node name="ColorRect" type="ColorRect" parent="MilkStand" unique_id=1270830206]
+offset_left = -28.0
+offset_top = -16.0
+offset_right = 28.0
+offset_bottom = 16.0
+color = Color(0.75, 0.85, 0.95, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MilkStand" unique_id=214953321]
+shape = SubResource("RectangleShape2D_milk")
+
+[node name="MilkStandLabel" type="Label" parent="MilkStand" unique_id=553733778]
+offset_left = -28.0
+offset_top = -8.0
+offset_right = 28.0
+offset_bottom = 8.0
+text = "milk"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Tree1" type="StaticBody2D" parent="." unique_id=457616802]
+position = Vector2(220, 140)
+
+[node name="ColorRect" type="ColorRect" parent="Tree1" unique_id=974711340]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.2, 0.5, 0.2, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tree1" unique_id=1795631405]
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Label" type="Label" parent="Tree1" unique_id=80860291]
+offset_left = -14.0
+offset_top = -8.0
+offset_right = 14.0
+offset_bottom = 8.0
+text = "tree"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Tree2" type="StaticBody2D" parent="." unique_id=333815217]
+position = Vector2(280, 140)
+
+[node name="ColorRect" type="ColorRect" parent="Tree2" unique_id=837245796]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.2, 0.5, 0.2, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tree2" unique_id=1926504769]
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Label" type="Label" parent="Tree2" unique_id=400688511]
+offset_left = -14.0
+offset_top = -8.0
+offset_right = 14.0
+offset_bottom = 8.0
+text = "tree"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Fence" type="StaticBody2D" parent="." unique_id=548218348]
+position = Vector2(72, 150)
+
+[node name="ColorRect" type="ColorRect" parent="Fence" unique_id=1161882333]
+offset_left = -40.0
+offset_top = -2.0
+offset_right = 40.0
+offset_bottom = 2.0
+color = Color(0.6, 0.5, 0.3, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fence" unique_id=584257189]
+shape = SubResource("RectangleShape2D_fence")
+
+[node name="Sign" parent="." unique_id=1971434875 instance=ExtResource("2_sign")]
+position = Vector2(160, 56)
+message = "This is the test map"
+
+[node name="Player" parent="." unique_id=432340268 instance=ExtResource("1_player")]
+position = Vector2(107, 87)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1315432823]
+
+[node name="ControlsLabel" type="Label" parent="UI" unique_id=1585776562]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 316.0
+offset_bottom = 18.0
+text = "WASD/Arrows move   E interact"
+metadata/_edit_use_anchors_ = true
