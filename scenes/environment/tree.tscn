@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+size = Vector2(20, 16)
+
+[node name="Tree" type="StaticBody2D"]
+
+[node name="Trunk" type="ColorRect" parent="."]
+offset_left = -3.0
+offset_top = 2.0
+offset_right = 3.0
+offset_bottom = 12.0
+color = Color(0.42, 0.29, 0.16, 1)
+
+[node name="Leaves" type="ColorRect" parent="."]
+offset_left = -12.0
+offset_top = -14.0
+offset_right = 12.0
+offset_bottom = 6.0
+color = Color(0.18, 0.48, 0.22, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_tree")

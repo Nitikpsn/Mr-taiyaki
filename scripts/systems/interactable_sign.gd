@@ -1,6 +1,5 @@
 extends StaticBody2D
-
-@export var message: String = "Hello"
+@export var message: String = "Helloooooooo"
 
 @onready var message_label: Label = $MessageLabel
 

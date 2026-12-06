@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://hi4b7oqogkrv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pond"]
+size = Vector2(140, 90)
+
+[node name="Pond" type="StaticBody2D" unique_id=1683725607]
+
+[node name="Edge" type="ColorRect" parent="." unique_id=381991756]
+offset_left = -72.0
+offset_top = -47.0
+offset_right = 72.0
+offset_bottom = 47.0
+color = Color(0.2, 0.42, 0.6, 1)
+
+[node name="Water" type="ColorRect" parent="." unique_id=441519695]
+offset_left = -70.0
+offset_top = -45.0
+offset_right = 70.0
+offset_bottom = 45.0
+color = Color(0.3, 0.62, 0.85, 1)
+
+[node name="Shine" type="ColorRect" parent="." unique_id=798866699]
+offset_left = -48.0
+offset_top = -30.0
+offset_right = -10.0
+offset_bottom = -22.0
+color = Color(0.6, 0.82, 0.95, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=583426002]
+position = Vector2(3, 0)
+shape = SubResource("RectangleShape2D_pond")
+
+[node name="Label" type="Label" parent="." unique_id=470863320]
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 8
+text = "pond"
+horizontal_alignment = 1

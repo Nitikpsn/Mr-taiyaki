@@ -2,340 +2,953 @@
 
 [ext_resource type="PackedScene" uid="uid://it46rurb4lg0" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://cv37w1xtu0p3t" path="res://scenes/world/interactable_sign.tscn" id="2_sign"]
+[ext_resource type="PackedScene" path="res://scenes/world/scene_door.tscn" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/environment/tree.tscn" id="4_tree"]
+[ext_resource type="PackedScene" path="res://scenes/environment/fence_segment.tscn" id="5_fence"]
+[ext_resource type="PackedScene" path="res://scenes/environment/cow.tscn" id="6_cow"]
+[ext_resource type="PackedScene" path="res://scenes/environment/pond.tscn" id="7_pond"]
+[ext_resource type="PackedScene" path="res://scenes/environment/grass_tuft.tscn" id="8_grass"]
+[ext_resource type="PackedScene" path="res://scenes/environment/flower.tscn" id="9_flower"]
+[ext_resource type="Script" uid="uid://bsxv0uxp6108i" path="res://scripts/world/camera_limits.gd" id="10_camera"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtop"]
-size = Vector2(320, 16)
+size = Vector2(960, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wside"]
-size = Vector2(16, 148)
+size = Vector2(16, 608)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shop"]
-size = Vector2(96, 40)
+size = Vector2(140, 82)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter"]
-size = Vector2(40, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stand"]
+size = Vector2(40, 24)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_milk"]
-size = Vector2(56, 32)
+[node name="TestMap" type="Node2D" unique_id=1501324882]
+script = ExtResource("10_camera")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+[node name="Ground" type="ColorRect" parent="." unique_id=732798082]
+offset_right = 960.0
+offset_bottom = 640.0
+color = Color(0.35, 0.62, 0.36, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fence"]
-size = Vector2(80, 4)
+[node name="Areas" type="Node2D" parent="." unique_id=18170322]
 
-[node name="TestMap" type="Node2D" unique_id=1221009101]
+[node name="ShopGround" type="ColorRect" parent="Areas" unique_id=1987113788]
+offset_left = 80.0
+offset_top = 90.0
+offset_right = 260.0
+offset_bottom = 230.0
+color = Color(0.68, 0.56, 0.42, 1)
 
-[node name="Ground" type="ColorRect" parent="." unique_id=1154379938]
-offset_right = 320.0
-offset_bottom = 180.0
-color = Color(0.34, 0.56, 0.32, 1)
+[node name="FarmSoil" type="ColorRect" parent="Areas" unique_id=2147304235]
+offset_left = 80.0
+offset_top = 440.0
+offset_right = 340.0
+offset_bottom = 580.0
+color = Color(0.55, 0.4, 0.25, 1)
 
-[node name="PathShopToFarm" type="ColorRect" parent="." unique_id=153653978]
-offset_left = 136.0
-offset_top = 72.0
-offset_right = 184.0
-offset_bottom = 164.0
-color = Color(0.72, 0.62, 0.42, 1)
+[node name="PastureGrass" type="ColorRect" parent="Areas" unique_id=606093179]
+offset_left = 640.0
+offset_top = 80.0
+offset_right = 900.0
+offset_bottom = 260.0
+color = Color(0.55, 0.78, 0.45, 1)
 
-[node name="PathToMilk" type="ColorRect" parent="." unique_id=1929602783]
-offset_left = 184.0
-offset_top = 96.0
-offset_right = 280.0
-offset_bottom = 120.0
-color = Color(0.72, 0.62, 0.42, 1)
-metadata/_edit_use_anchors_ = true
+[node name="Paths" type="Node2D" parent="." unique_id=918013429]
 
-[node name="ShopArea" type="ColorRect" parent="." unique_id=1171983680]
-offset_left = 24.0
-offset_top = 24.0
-offset_right = 136.0
-offset_bottom = 80.0
-color = Color(0.58, 0.42, 0.28, 1)
-metadata/_edit_use_anchors_ = true
+[node name="ShopPath" type="ColorRect" parent="Paths" unique_id=816935600]
+offset_left = 151.0
+offset_top = 211.0
+offset_right = 191.0
+offset_bottom = 401.0
+color = Color(0.78, 0.68, 0.46, 1)
 
-[node name="ShopLabel" type="Label" parent="." unique_id=1310079710]
-offset_left = 28.0
-offset_top = 28.0
-offset_right = 132.0
-offset_bottom = 44.0
-text = "SHOP AREA"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
+[node name="FarmPath" type="ColorRect" parent="Paths" unique_id=485833323]
+offset_left = 200.0
+offset_top = 400.0
+offset_right = 240.0
+offset_bottom = 460.0
+color = Color(0.78, 0.68, 0.46, 1)
 
-[node name="ShopInside" type="Label" parent="." unique_id=1005822698]
-offset_left = 28.0
-offset_top = 52.0
-offset_right = 132.0
-offset_bottom = 68.0
-text = "replace with shop art"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
+[node name="MainPath" type="ColorRect" parent="Paths" unique_id=1478215766]
+offset_left = 120.0
+offset_top = 380.0
+offset_right = 840.0
+offset_bottom = 420.0
+color = Color(0.78, 0.68, 0.46, 1)
 
-[node name="FarmArea" type="ColorRect" parent="." unique_id=1741493814]
-offset_left = 24.0
-offset_top = 104.0
-offset_right = 128.0
-offset_bottom = 164.0
-color = Color(0.52, 0.38, 0.24, 1)
-metadata/_edit_use_anchors_ = true
+[node name="MilkPath" type="ColorRect" parent="Paths" unique_id=505797128]
+offset_left = 760.0
+offset_top = 256.0
+offset_right = 800.0
+offset_bottom = 400.0
+color = Color(0.78, 0.68, 0.46, 1)
 
-[node name="FarmLabel" type="Label" parent="." unique_id=684272144]
-offset_left = 28.0
-offset_top = 104.0
-offset_right = 124.0
-offset_bottom = 120.0
-text = "FARM AREA"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
+[node name="Decorations" type="Node2D" parent="." unique_id=1648680527]
 
-[node name="Plot1" type="ColorRect" parent="." unique_id=468650514]
+[node name="Grass1" parent="Decorations" unique_id=881556786 instance=ExtResource("8_grass")]
+position = Vector2(300, 270)
+
+[node name="Grass2" parent="Decorations" unique_id=980992111 instance=ExtResource("8_grass")]
+position = Vector2(340, 310)
+
+[node name="Grass3" parent="Decorations" unique_id=1938293854 instance=ExtResource("8_grass")]
+position = Vector2(390, 260)
+
+[node name="Grass4" parent="Decorations" unique_id=871563884 instance=ExtResource("8_grass")]
+position = Vector2(540, 280)
+
+[node name="Grass5" parent="Decorations" unique_id=1704704484 instance=ExtResource("8_grass")]
+position = Vector2(590, 320)
+
+[node name="Grass6" parent="Decorations" unique_id=1846271667 instance=ExtResource("8_grass")]
+position = Vector2(620, 270)
+
+[node name="Grass7" parent="Decorations" unique_id=846498058 instance=ExtResource("8_grass")]
+position = Vector2(360, 440)
+
+[node name="Grass8" parent="Decorations" unique_id=610384643 instance=ExtResource("8_grass")]
+position = Vector2(420, 480)
+
+[node name="Grass9" parent="Decorations" unique_id=560788478 instance=ExtResource("8_grass")]
+position = Vector2(480, 460)
+
+[node name="Grass10" parent="Decorations" unique_id=271750760 instance=ExtResource("8_grass")]
+position = Vector2(600, 450)
+
+[node name="Grass11" parent="Decorations" unique_id=1524721343 instance=ExtResource("8_grass")]
+position = Vector2(880, 300)
+
+[node name="Grass12" parent="Decorations" unique_id=1281874148 instance=ExtResource("8_grass")]
+position = Vector2(900, 340)
+
+[node name="Grass13" parent="Decorations" unique_id=1322356079 instance=ExtResource("8_grass")]
+position = Vector2(860, 380)
+
+[node name="Grass14" parent="Decorations" unique_id=735619869 instance=ExtResource("8_grass")]
+position = Vector2(360, 520)
+
+[node name="Grass15" parent="Decorations" unique_id=408194236 instance=ExtResource("8_grass")]
+position = Vector2(360, 560)
+
+[node name="Grass16" parent="Decorations" unique_id=1510974817 instance=ExtResource("8_grass")]
+position = Vector2(300, 610)
+
+[node name="Grass17" parent="Decorations" unique_id=434269735 instance=ExtResource("8_grass")]
+position = Vector2(360, 540)
+
+[node name="Grass18" parent="Decorations" unique_id=584798324 instance=ExtResource("8_grass")]
+position = Vector2(420, 610)
+
+[node name="Grass19" parent="Decorations" unique_id=1275845816 instance=ExtResource("8_grass")]
+position = Vector2(520, 610)
+
+[node name="Grass20" parent="Decorations" unique_id=1143983935 instance=ExtResource("8_grass")]
+position = Vector2(560, 580)
+
+[node name="Grass21" parent="Decorations" unique_id=353958761 instance=ExtResource("8_grass")]
+position = Vector2(640, 620)
+
+[node name="Grass22" parent="Decorations" unique_id=1386295235 instance=ExtResource("8_grass")]
+position = Vector2(860, 620)
+
+[node name="Grass23" parent="Decorations" unique_id=1782271086 instance=ExtResource("8_grass")]
+position = Vector2(900, 600)
+
+[node name="Grass24" parent="Decorations" unique_id=1787132784 instance=ExtResource("8_grass")]
+position = Vector2(60, 320)
+
+[node name="Grass25" parent="Decorations" unique_id=1398531691 instance=ExtResource("8_grass")]
+position = Vector2(60, 460)
+
+[node name="Grass26" parent="Decorations" unique_id=1229540132 instance=ExtResource("8_grass")]
+position = Vector2(40, 540)
+
+[node name="Grass27" parent="Decorations" unique_id=40231998 instance=ExtResource("8_grass")]
+position = Vector2(700, 440)
+
+[node name="Grass28" parent="Decorations" unique_id=1437114034 instance=ExtResource("8_grass")]
+position = Vector2(740, 440)
+
+[node name="Grass29" parent="Decorations" unique_id=501347842 instance=ExtResource("8_grass")]
+position = Vector2(880, 440)
+
+[node name="Grass30" parent="Decorations" unique_id=1844315719 instance=ExtResource("8_grass")]
+position = Vector2(900, 520)
+
+[node name="Grass31" parent="Decorations" unique_id=1615825091 instance=ExtResource("8_grass")]
+position = Vector2(300, 140)
+
+[node name="Grass32" parent="Decorations" unique_id=422108356 instance=ExtResource("8_grass")]
+position = Vector2(340, 180)
+
+[node name="Flower1" parent="Decorations" unique_id=867113192 instance=ExtResource("9_flower")]
+position = Vector2(260, 300)
+
+[node name="Flower2" parent="Decorations" unique_id=286794946 instance=ExtResource("9_flower")]
+position = Vector2(360, 280)
+
+[node name="Flower3" parent="Decorations" unique_id=657341642 instance=ExtResource("9_flower")]
+position = Vector2(500, 300)
+
+[node name="Flower4" parent="Decorations" unique_id=284699347 instance=ExtResource("9_flower")]
+position = Vector2(620, 340)
+
+[node name="Flower5" parent="Decorations" unique_id=2048318494 instance=ExtResource("9_flower")]
+position = Vector2(400, 460)
+
+[node name="Flower6" parent="Decorations" unique_id=1499875779 instance=ExtResource("9_flower")]
+position = Vector2(540, 460)
+
+[node name="Flower7" parent="Decorations" unique_id=520647094 instance=ExtResource("9_flower")]
+position = Vector2(600, 560)
+
+[node name="Flower8" parent="Decorations" unique_id=198350431 instance=ExtResource("9_flower")]
+position = Vector2(860, 440)
+
+[node name="Flower9" parent="Decorations" unique_id=723145304 instance=ExtResource("9_flower")]
+position = Vector2(900, 560)
+
+[node name="Flower10" parent="Decorations" unique_id=1633030347 instance=ExtResource("9_flower")]
+position = Vector2(320, 220)
+
+[node name="Flower11" parent="Decorations" unique_id=1615223372 instance=ExtResource("9_flower")]
+position = Vector2(580, 240)
+
+[node name="Flower12" parent="Decorations" unique_id=321561899 instance=ExtResource("9_flower")]
+position = Vector2(500, 250)
+
+[node name="Flower13" parent="Decorations" unique_id=1749011112 instance=ExtResource("9_flower")]
+position = Vector2(700, 340)
+
+[node name="Flower14" parent="Decorations" unique_id=1165437284 instance=ExtResource("9_flower")]
+position = Vector2(880, 560)
+
+[node name="Walls" type="Node2D" parent="." unique_id=955338390]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=355702498]
+position = Vector2(480, 8)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/TopWall" unique_id=851041125]
+offset_left = -480.0
+offset_top = -8.0
+offset_right = 480.0
+offset_bottom = 8.0
+color = Color(0.28, 0.22, 0.18, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=985890006]
+shape = SubResource("RectangleShape2D_wtop")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=645138710]
+position = Vector2(480, 632)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/BottomWall" unique_id=1816112027]
+offset_left = -480.0
+offset_top = -8.0
+offset_right = 480.0
+offset_bottom = 8.0
+color = Color(0.28, 0.22, 0.18, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=133127071]
+shape = SubResource("RectangleShape2D_wtop")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1781089876]
+position = Vector2(8, 320)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/LeftWall" unique_id=2138832818]
+offset_left = -8.0
+offset_top = -304.0
+offset_right = 8.0
+offset_bottom = 304.0
+color = Color(0.28, 0.22, 0.18, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=719872647]
+shape = SubResource("RectangleShape2D_wside")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=565450207]
+position = Vector2(952, 320)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/RightWall" unique_id=342597965]
+offset_left = -8.0
+offset_top = -304.0
+offset_right = 8.0
+offset_bottom = 304.0
+color = Color(0.28, 0.22, 0.18, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=671178600]
+shape = SubResource("RectangleShape2D_wside")
+
+[node name="Structures" type="Node2D" parent="." unique_id=587896921]
+
+[node name="ShopBuilding" type="StaticBody2D" parent="Structures" unique_id=1045899967]
+position = Vector2(170, 150)
+
+[node name="Roof" type="ColorRect" parent="Structures/ShopBuilding" unique_id=828818827]
+offset_left = -76.0
+offset_top = -42.0
+offset_right = 76.0
+offset_bottom = -10.0
+color = Color(0.48, 0.26, 0.18, 1)
+
+[node name="Wall" type="ColorRect" parent="Structures/ShopBuilding" unique_id=1697513386]
+offset_left = -70.0
+offset_top = -10.0
+offset_right = 70.0
+offset_bottom = 41.0
+color = Color(0.78, 0.62, 0.42, 1)
+
+[node name="WindowLeft" type="ColorRect" parent="Structures/ShopBuilding" unique_id=1709604412]
+offset_left = -52.0
+offset_top = 4.0
+offset_right = -32.0
+offset_bottom = 20.0
+color = Color(0.62, 0.82, 0.9, 1)
+
+[node name="WindowRight" type="ColorRect" parent="Structures/ShopBuilding" unique_id=103574133]
 offset_left = 32.0
-offset_top = 124.0
-offset_right = 48.0
-offset_bottom = 140.0
-color = Color(0.4, 0.28, 0.16, 1)
-metadata/_edit_use_anchors_ = true
+offset_top = 4.0
+offset_right = 52.0
+offset_bottom = 20.0
+color = Color(0.62, 0.82, 0.9, 1)
 
-[node name="Plot2" type="ColorRect" parent="." unique_id=771784889]
-offset_left = 52.0
-offset_top = 124.0
-offset_right = 68.0
-offset_bottom = 140.0
-color = Color(0.4, 0.28, 0.16, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="Plot3" type="ColorRect" parent="." unique_id=1069712498]
-offset_left = 72.0
-offset_top = 124.0
-offset_right = 88.0
-offset_bottom = 140.0
-color = Color(0.4, 0.28, 0.16, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="Plot4" type="ColorRect" parent="." unique_id=536066072]
-offset_left = 92.0
-offset_top = 124.0
-offset_right = 108.0
-offset_bottom = 140.0
-color = Color(0.4, 0.28, 0.16, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="PlotLabel" type="Label" parent="." unique_id=86217942]
-offset_left = 30.0
-offset_top = 144.0
-offset_right = 110.0
-offset_bottom = 160.0
-text = "farm plots"
-metadata/_edit_use_anchors_ = true
-
-[node name="MilkArea" type="ColorRect" parent="." unique_id=546173186]
-offset_left = 224.0
-offset_top = 32.0
-offset_right = 296.0
-offset_bottom = 80.0
-color = Color(0.55, 0.75, 0.9, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="MilkLabel" type="Label" parent="." unique_id=2136966248]
-offset_left = 228.0
-offset_top = 36.0
-offset_right = 292.0
-offset_bottom = 52.0
-text = "MILK AREA"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="MilkHint" type="Label" parent="." unique_id=1061012843]
-offset_left = 228.0
-offset_top = 56.0
-offset_right = 292.0
-offset_bottom = 72.0
-text = "cow spot"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="Walls" type="Node2D" parent="." unique_id=1120003903]
-
-[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=1478347837]
-position = Vector2(160, 8)
-
-[node name="ColorRect" type="ColorRect" parent="Walls/TopWall" unique_id=783396914]
-offset_left = -160.0
-offset_top = -8.0
-offset_right = 160.0
-offset_bottom = 8.0
-color = Color(0.28, 0.22, 0.18, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=176930291]
-shape = SubResource("RectangleShape2D_wtop")
-
-[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=984057956]
-position = Vector2(160, 172)
-
-[node name="ColorRect" type="ColorRect" parent="Walls/BottomWall" unique_id=2098830495]
-offset_left = -160.0
-offset_top = -8.0
-offset_right = 160.0
-offset_bottom = 8.0
-color = Color(0.28, 0.22, 0.18, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=846177092]
-shape = SubResource("RectangleShape2D_wtop")
-
-[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1530121653]
-position = Vector2(8, 90)
-
-[node name="ColorRect" type="ColorRect" parent="Walls/LeftWall" unique_id=69326632]
-offset_left = -8.0
-offset_top = -74.0
-offset_right = 8.0
-offset_bottom = 74.0
-color = Color(0.28, 0.22, 0.18, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=2137349215]
-shape = SubResource("RectangleShape2D_wside")
-
-[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=793514911]
-position = Vector2(312, 90)
-
-[node name="ColorRect" type="ColorRect" parent="Walls/RightWall" unique_id=432295343]
-offset_left = -8.0
-offset_top = -74.0
-offset_right = 8.0
-offset_bottom = 74.0
-color = Color(0.28, 0.22, 0.18, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=2099957600]
-shape = SubResource("RectangleShape2D_wside")
-
-[node name="ShopBuilding" type="StaticBody2D" parent="." unique_id=286738182]
-position = Vector2(80, 60)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ShopBuilding" unique_id=1360245773]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/ShopBuilding" unique_id=1698288108]
 shape = SubResource("RectangleShape2D_shop")
 
-[node name="ShopCounter" type="StaticBody2D" parent="." unique_id=2083267176]
-position = Vector2(80, 84)
+[node name="Label" type="Label" parent="Structures/ShopBuilding" unique_id=17718257]
+offset_left = -30.0
+offset_top = 20.0
+offset_right = 30.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 8
+text = "SHOP"
+horizontal_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="ShopCounter" unique_id=1356427929]
+[node name="ShopAreaLabel" type="Label" parent="Structures" unique_id=1797828065]
+offset_left = 90.0
+offset_top = 90.0
+offset_right = 250.0
+offset_bottom = 106.0
+theme_override_font_sizes/font_size = 8
+text = "SHOP AREA"
+horizontal_alignment = 1
+
+[node name="ShopDoor" parent="Structures" unique_id=132749637 instance=ExtResource("3_door")]
+position = Vector2(169, 193)
+target_scene = "res://scenes/shop/shop_interior.tscn"
+door_name = "ENTER"
+
+[node name="MilkStand" type="StaticBody2D" parent="Structures" unique_id=1890834937]
+position = Vector2(830, 310)
+
+[node name="Body" type="ColorRect" parent="Structures/MilkStand" unique_id=675503334]
 offset_left = -20.0
-offset_top = -8.0
+offset_top = -12.0
 offset_right = 20.0
-offset_bottom = 8.0
-color = Color(0.7, 0.55, 0.35, 1)
-metadata/_edit_use_anchors_ = true
+offset_bottom = 12.0
+color = Color(0.55, 0.75, 0.9, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ShopCounter" unique_id=1674672078]
-shape = SubResource("RectangleShape2D_counter")
+[node name="Panel" type="ColorRect" parent="Structures/MilkStand" unique_id=648562386]
+offset_left = -12.0
+offset_top = -6.0
+offset_right = 12.0
+color = Color(0.75, 0.88, 0.98, 1)
 
-[node name="CounterLabel" type="Label" parent="ShopCounter" unique_id=1399123014]
-offset_left = -20.0
-offset_top = -8.0
-offset_right = 20.0
-offset_bottom = 8.0
-text = "counter"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/MilkStand" unique_id=477173213]
+shape = SubResource("RectangleShape2D_stand")
 
-[node name="MilkStand" type="StaticBody2D" parent="." unique_id=1404589716]
-position = Vector2(260, 72)
-
-[node name="ColorRect" type="ColorRect" parent="MilkStand" unique_id=1270830206]
+[node name="Label" type="Label" parent="Structures/MilkStand" unique_id=1276377743]
 offset_left = -28.0
-offset_top = -16.0
+offset_top = -28.0
 offset_right = 28.0
-offset_bottom = 16.0
-color = Color(0.75, 0.85, 0.95, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MilkStand" unique_id=214953321]
-shape = SubResource("RectangleShape2D_milk")
-
-[node name="MilkStandLabel" type="Label" parent="MilkStand" unique_id=553733778]
-offset_left = -28.0
-offset_top = -8.0
-offset_right = 28.0
-offset_bottom = 8.0
-text = "milk"
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 8
+text = "MILK"
 horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
 
-[node name="Tree1" type="StaticBody2D" parent="." unique_id=457616802]
-position = Vector2(220, 140)
+[node name="Farm" type="Node2D" parent="." unique_id=179977269]
 
-[node name="ColorRect" type="ColorRect" parent="Tree1" unique_id=974711340]
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-color = Color(0.2, 0.5, 0.2, 1)
-metadata/_edit_use_anchors_ = true
+[node name="FarmLabel" type="Label" parent="Farm" unique_id=868867710]
+offset_left = 96.0
+offset_top = 446.0
+offset_right = 176.0
+offset_bottom = 462.0
+theme_override_font_sizes/font_size = 8
+text = "FARM AREA"
+horizontal_alignment = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Tree1" unique_id=1795631405]
-shape = SubResource("RectangleShape2D_tree")
+[node name="Plots" type="Node2D" parent="Farm" unique_id=2115073624]
 
-[node name="Label" type="Label" parent="Tree1" unique_id=80860291]
+[node name="PlotBorder0_0" type="ColorRect" parent="Farm/Plots" unique_id=197464632]
+offset_left = 104.0
+offset_top = 480.0
+offset_right = 128.0
+offset_bottom = 504.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner0_0" type="ColorRect" parent="Farm/Plots" unique_id=1251132432]
+offset_left = 106.0
+offset_top = 482.0
+offset_right = 126.0
+offset_bottom = 502.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder0_1" type="ColorRect" parent="Farm/Plots" unique_id=1217598560]
+offset_left = 136.0
+offset_top = 480.0
+offset_right = 160.0
+offset_bottom = 504.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner0_1" type="ColorRect" parent="Farm/Plots" unique_id=1568610745]
+offset_left = 138.0
+offset_top = 482.0
+offset_right = 158.0
+offset_bottom = 502.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder0_2" type="ColorRect" parent="Farm/Plots" unique_id=692856982]
+offset_left = 168.0
+offset_top = 480.0
+offset_right = 192.0
+offset_bottom = 504.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner0_2" type="ColorRect" parent="Farm/Plots" unique_id=228751954]
+offset_left = 170.0
+offset_top = 482.0
+offset_right = 190.0
+offset_bottom = 502.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder0_3" type="ColorRect" parent="Farm/Plots" unique_id=188293478]
+offset_left = 200.0
+offset_top = 480.0
+offset_right = 224.0
+offset_bottom = 504.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner0_3" type="ColorRect" parent="Farm/Plots" unique_id=1684401238]
+offset_left = 202.0
+offset_top = 482.0
+offset_right = 222.0
+offset_bottom = 502.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder1_0" type="ColorRect" parent="Farm/Plots" unique_id=1961279113]
+offset_left = 104.0
+offset_top = 512.0
+offset_right = 128.0
+offset_bottom = 536.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner1_0" type="ColorRect" parent="Farm/Plots" unique_id=1898406808]
+offset_left = 106.0
+offset_top = 514.0
+offset_right = 126.0
+offset_bottom = 534.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder1_1" type="ColorRect" parent="Farm/Plots" unique_id=231560289]
+offset_left = 136.0
+offset_top = 512.0
+offset_right = 160.0
+offset_bottom = 536.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner1_1" type="ColorRect" parent="Farm/Plots" unique_id=130408232]
+offset_left = 138.0
+offset_top = 514.0
+offset_right = 158.0
+offset_bottom = 534.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder1_2" type="ColorRect" parent="Farm/Plots" unique_id=1412465338]
+offset_left = 168.0
+offset_top = 512.0
+offset_right = 192.0
+offset_bottom = 536.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner1_2" type="ColorRect" parent="Farm/Plots" unique_id=1695405109]
+offset_left = 170.0
+offset_top = 514.0
+offset_right = 190.0
+offset_bottom = 534.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder1_3" type="ColorRect" parent="Farm/Plots" unique_id=1934409905]
+offset_left = 200.0
+offset_top = 512.0
+offset_right = 224.0
+offset_bottom = 536.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner1_3" type="ColorRect" parent="Farm/Plots" unique_id=420770692]
+offset_left = 202.0
+offset_top = 514.0
+offset_right = 222.0
+offset_bottom = 534.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder2_0" type="ColorRect" parent="Farm/Plots" unique_id=1650067008]
+offset_left = 104.0
+offset_top = 544.0
+offset_right = 128.0
+offset_bottom = 568.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner2_0" type="ColorRect" parent="Farm/Plots" unique_id=1195598561]
+offset_left = 106.0
+offset_top = 546.0
+offset_right = 126.0
+offset_bottom = 566.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder2_1" type="ColorRect" parent="Farm/Plots" unique_id=1295453652]
+offset_left = 136.0
+offset_top = 544.0
+offset_right = 160.0
+offset_bottom = 568.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner2_1" type="ColorRect" parent="Farm/Plots" unique_id=1536580922]
+offset_left = 138.0
+offset_top = 546.0
+offset_right = 158.0
+offset_bottom = 566.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder2_2" type="ColorRect" parent="Farm/Plots" unique_id=511512477]
+offset_left = 168.0
+offset_top = 544.0
+offset_right = 192.0
+offset_bottom = 568.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner2_2" type="ColorRect" parent="Farm/Plots" unique_id=1876130959]
+offset_left = 170.0
+offset_top = 546.0
+offset_right = 190.0
+offset_bottom = 566.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="PlotBorder2_3" type="ColorRect" parent="Farm/Plots" unique_id=1362951081]
+offset_left = 200.0
+offset_top = 544.0
+offset_right = 224.0
+offset_bottom = 568.0
+color = Color(0.34, 0.24, 0.14, 1)
+
+[node name="PlotInner2_3" type="ColorRect" parent="Farm/Plots" unique_id=1984268523]
+offset_left = 202.0
+offset_top = 546.0
+offset_right = 222.0
+offset_bottom = 566.0
+color = Color(0.44, 0.31, 0.18, 1)
+
+[node name="Fences" type="Node2D" parent="Farm" unique_id=921307137]
+
+[node name="Top1" parent="Farm/Fences" unique_id=1068596347 instance=ExtResource("5_fence")]
+position = Vector2(92, 440)
+
+[node name="Top2" parent="Farm/Fences" unique_id=131991390 instance=ExtResource("5_fence")]
+position = Vector2(116, 440)
+
+[node name="Top3" parent="Farm/Fences" unique_id=1334834769 instance=ExtResource("5_fence")]
+position = Vector2(140, 440)
+
+[node name="Top4" parent="Farm/Fences" unique_id=371604303 instance=ExtResource("5_fence")]
+position = Vector2(164, 440)
+
+[node name="Top5" parent="Farm/Fences" unique_id=115545199 instance=ExtResource("5_fence")]
+position = Vector2(188, 440)
+
+[node name="Top6" parent="Farm/Fences" unique_id=8595541 instance=ExtResource("5_fence")]
+position = Vector2(252, 440)
+
+[node name="Top7" parent="Farm/Fences" unique_id=1154249132 instance=ExtResource("5_fence")]
+position = Vector2(276, 440)
+
+[node name="Top8" parent="Farm/Fences" unique_id=375892303 instance=ExtResource("5_fence")]
+position = Vector2(300, 440)
+
+[node name="Top9" parent="Farm/Fences" unique_id=142879316 instance=ExtResource("5_fence")]
+position = Vector2(324, 440)
+
+[node name="Bottom1" parent="Farm/Fences" unique_id=1404051443 instance=ExtResource("5_fence")]
+position = Vector2(92, 580)
+
+[node name="Bottom2" parent="Farm/Fences" unique_id=2070923402 instance=ExtResource("5_fence")]
+position = Vector2(116, 580)
+
+[node name="Bottom3" parent="Farm/Fences" unique_id=1972690297 instance=ExtResource("5_fence")]
+position = Vector2(140, 580)
+
+[node name="Bottom4" parent="Farm/Fences" unique_id=1605292391 instance=ExtResource("5_fence")]
+position = Vector2(164, 580)
+
+[node name="Bottom5" parent="Farm/Fences" unique_id=722086425 instance=ExtResource("5_fence")]
+position = Vector2(188, 580)
+
+[node name="Bottom6" parent="Farm/Fences" unique_id=2103897477 instance=ExtResource("5_fence")]
+position = Vector2(212, 580)
+
+[node name="Bottom7" parent="Farm/Fences" unique_id=888633189 instance=ExtResource("5_fence")]
+position = Vector2(236, 580)
+
+[node name="Bottom8" parent="Farm/Fences" unique_id=799966053 instance=ExtResource("5_fence")]
+position = Vector2(260, 580)
+
+[node name="Bottom9" parent="Farm/Fences" unique_id=311504244 instance=ExtResource("5_fence")]
+position = Vector2(284, 580)
+
+[node name="Bottom10" parent="Farm/Fences" unique_id=1816014435 instance=ExtResource("5_fence")]
+position = Vector2(308, 580)
+
+[node name="Bottom11" parent="Farm/Fences" unique_id=1210683671 instance=ExtResource("5_fence")]
+position = Vector2(332, 580)
+
+[node name="Left1" parent="Farm/Fences" unique_id=1642725431 instance=ExtResource("5_fence")]
+position = Vector2(80, 452)
+rotation = 1.5708
+
+[node name="Left2" parent="Farm/Fences" unique_id=1262556237 instance=ExtResource("5_fence")]
+position = Vector2(80, 476)
+rotation = 1.5708
+
+[node name="Left3" parent="Farm/Fences" unique_id=512448400 instance=ExtResource("5_fence")]
+position = Vector2(80, 500)
+rotation = 1.5708
+
+[node name="Left4" parent="Farm/Fences" unique_id=1463165922 instance=ExtResource("5_fence")]
+position = Vector2(80, 524)
+rotation = 1.5708
+
+[node name="Left5" parent="Farm/Fences" unique_id=2095989781 instance=ExtResource("5_fence")]
+position = Vector2(80, 548)
+rotation = 1.5708
+
+[node name="Left6" parent="Farm/Fences" unique_id=354474000 instance=ExtResource("5_fence")]
+position = Vector2(80, 572)
+rotation = 1.5708
+
+[node name="Right1" parent="Farm/Fences" unique_id=1645775764 instance=ExtResource("5_fence")]
+position = Vector2(340, 452)
+rotation = 1.5708
+
+[node name="Right2" parent="Farm/Fences" unique_id=1146183667 instance=ExtResource("5_fence")]
+position = Vector2(340, 476)
+rotation = 1.5708
+
+[node name="Right3" parent="Farm/Fences" unique_id=412137358 instance=ExtResource("5_fence")]
+position = Vector2(340, 500)
+rotation = 1.5708
+
+[node name="Right4" parent="Farm/Fences" unique_id=1081072798 instance=ExtResource("5_fence")]
+position = Vector2(340, 524)
+rotation = 1.5708
+
+[node name="Right5" parent="Farm/Fences" unique_id=1263240133 instance=ExtResource("5_fence")]
+position = Vector2(340, 548)
+rotation = 1.5708
+
+[node name="Right6" parent="Farm/Fences" unique_id=1302751181 instance=ExtResource("5_fence")]
+position = Vector2(340, 572)
+rotation = 1.5708
+
+[node name="Scarecrow" type="Node2D" parent="Farm" unique_id=913908623]
+position = Vector2(300, 470)
+
+[node name="Pole" type="ColorRect" parent="Farm/Scarecrow" unique_id=1597928993]
+offset_left = -2.0
+offset_top = -6.0
+offset_right = 2.0
+offset_bottom = 22.0
+color = Color(0.42, 0.29, 0.16, 1)
+
+[node name="Arms" type="ColorRect" parent="Farm/Scarecrow" unique_id=1260687700]
 offset_left = -14.0
-offset_top = -8.0
-offset_right = 14.0
-offset_bottom = 8.0
-text = "tree"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="Tree2" type="StaticBody2D" parent="." unique_id=333815217]
-position = Vector2(280, 140)
-
-[node name="ColorRect" type="ColorRect" parent="Tree2" unique_id=837245796]
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-color = Color(0.2, 0.5, 0.2, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Tree2" unique_id=1926504769]
-shape = SubResource("RectangleShape2D_tree")
-
-[node name="Label" type="Label" parent="Tree2" unique_id=400688511]
-offset_left = -14.0
-offset_top = -8.0
-offset_right = 14.0
-offset_bottom = 8.0
-text = "tree"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="Fence" type="StaticBody2D" parent="." unique_id=548218348]
-position = Vector2(72, 150)
-
-[node name="ColorRect" type="ColorRect" parent="Fence" unique_id=1161882333]
-offset_left = -40.0
 offset_top = -2.0
-offset_right = 40.0
+offset_right = 14.0
 offset_bottom = 2.0
-color = Color(0.6, 0.5, 0.3, 1)
-metadata/_edit_use_anchors_ = true
+color = Color(0.42, 0.29, 0.16, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Fence" unique_id=584257189]
-shape = SubResource("RectangleShape2D_fence")
+[node name="Head" type="ColorRect" parent="Farm/Scarecrow" unique_id=45751796]
+offset_left = -6.0
+offset_top = -18.0
+offset_right = 6.0
+offset_bottom = -6.0
+color = Color(0.95, 0.82, 0.35, 1)
 
-[node name="Sign" parent="." unique_id=1971434875 instance=ExtResource("2_sign")]
-position = Vector2(160, 56)
-message = "This is the test map"
+[node name="Label" type="Label" parent="Farm/Scarecrow" unique_id=702443164]
+offset_left = -24.0
+offset_top = -34.0
+offset_right = 24.0
+offset_bottom = -18.0
+theme_override_font_sizes/font_size = 8
+text = "scarecrow"
+horizontal_alignment = 1
 
-[node name="Player" parent="." unique_id=432340268 instance=ExtResource("1_player")]
-position = Vector2(107, 87)
+[node name="Pasture" type="Node2D" parent="." unique_id=1959427018]
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1315432823]
+[node name="PastureLabel" type="Label" parent="Pasture" unique_id=159827733]
+offset_left = 660.0
+offset_top = 90.0
+offset_right = 780.0
+offset_bottom = 106.0
+theme_override_font_sizes/font_size = 8
+text = "MILK PASTURE"
+horizontal_alignment = 1
 
-[node name="ControlsLabel" type="Label" parent="UI" unique_id=1585776562]
+[node name="Fences" type="Node2D" parent="Pasture" unique_id=1719173212]
+
+[node name="Top1" parent="Pasture/Fences" unique_id=545354999 instance=ExtResource("5_fence")]
+position = Vector2(652, 80)
+
+[node name="Top2" parent="Pasture/Fences" unique_id=1105464812 instance=ExtResource("5_fence")]
+position = Vector2(676, 80)
+
+[node name="Top3" parent="Pasture/Fences" unique_id=258426301 instance=ExtResource("5_fence")]
+position = Vector2(700, 80)
+
+[node name="Top4" parent="Pasture/Fences" unique_id=328174212 instance=ExtResource("5_fence")]
+position = Vector2(724, 80)
+
+[node name="Top5" parent="Pasture/Fences" unique_id=832536182 instance=ExtResource("5_fence")]
+position = Vector2(748, 80)
+
+[node name="Top6" parent="Pasture/Fences" unique_id=571811564 instance=ExtResource("5_fence")]
+position = Vector2(772, 80)
+
+[node name="Top7" parent="Pasture/Fences" unique_id=1209470248 instance=ExtResource("5_fence")]
+position = Vector2(796, 80)
+
+[node name="Top8" parent="Pasture/Fences" unique_id=1784498300 instance=ExtResource("5_fence")]
+position = Vector2(820, 80)
+
+[node name="Top9" parent="Pasture/Fences" unique_id=77896535 instance=ExtResource("5_fence")]
+position = Vector2(844, 80)
+
+[node name="Top10" parent="Pasture/Fences" unique_id=261155104 instance=ExtResource("5_fence")]
+position = Vector2(868, 80)
+
+[node name="Top11" parent="Pasture/Fences" unique_id=1935328258 instance=ExtResource("5_fence")]
+position = Vector2(892, 80)
+
+[node name="BottomLeft1" parent="Pasture/Fences" unique_id=1291145378 instance=ExtResource("5_fence")]
+position = Vector2(652, 260)
+
+[node name="BottomLeft2" parent="Pasture/Fences" unique_id=806755503 instance=ExtResource("5_fence")]
+position = Vector2(676, 260)
+
+[node name="BottomLeft3" parent="Pasture/Fences" unique_id=2002884964 instance=ExtResource("5_fence")]
+position = Vector2(700, 260)
+
+[node name="BottomLeft4" parent="Pasture/Fences" unique_id=1866744999 instance=ExtResource("5_fence")]
+position = Vector2(724, 260)
+
+[node name="BottomLeft5" parent="Pasture/Fences" unique_id=740241554 instance=ExtResource("5_fence")]
+position = Vector2(748, 260)
+
+[node name="BottomRight1" parent="Pasture/Fences" unique_id=1905979335 instance=ExtResource("5_fence")]
+position = Vector2(812, 260)
+
+[node name="BottomRight2" parent="Pasture/Fences" unique_id=806702108 instance=ExtResource("5_fence")]
+position = Vector2(836, 260)
+
+[node name="BottomRight3" parent="Pasture/Fences" unique_id=816998277 instance=ExtResource("5_fence")]
+position = Vector2(860, 260)
+
+[node name="BottomRight4" parent="Pasture/Fences" unique_id=1501251671 instance=ExtResource("5_fence")]
+position = Vector2(884, 260)
+
+[node name="Left1" parent="Pasture/Fences" unique_id=245825410 instance=ExtResource("5_fence")]
+position = Vector2(640, 92)
+rotation = 1.5708
+
+[node name="Left2" parent="Pasture/Fences" unique_id=1321571002 instance=ExtResource("5_fence")]
+position = Vector2(640, 116)
+rotation = 1.5708
+
+[node name="Left3" parent="Pasture/Fences" unique_id=450488207 instance=ExtResource("5_fence")]
+position = Vector2(640, 140)
+rotation = 1.5708
+
+[node name="Left4" parent="Pasture/Fences" unique_id=71324439 instance=ExtResource("5_fence")]
+position = Vector2(640, 164)
+rotation = 1.5708
+
+[node name="Left5" parent="Pasture/Fences" unique_id=1067810454 instance=ExtResource("5_fence")]
+position = Vector2(640, 188)
+rotation = 1.5708
+
+[node name="Left6" parent="Pasture/Fences" unique_id=1535133569 instance=ExtResource("5_fence")]
+position = Vector2(640, 212)
+rotation = 1.5708
+
+[node name="Left7" parent="Pasture/Fences" unique_id=1412518256 instance=ExtResource("5_fence")]
+position = Vector2(640, 236)
+rotation = 1.5708
+
+[node name="Right1" parent="Pasture/Fences" unique_id=2117369684 instance=ExtResource("5_fence")]
+position = Vector2(900, 92)
+rotation = 1.5708
+
+[node name="Right2" parent="Pasture/Fences" unique_id=1158850211 instance=ExtResource("5_fence")]
+position = Vector2(900, 116)
+rotation = 1.5708
+
+[node name="Right3" parent="Pasture/Fences" unique_id=1377003950 instance=ExtResource("5_fence")]
+position = Vector2(900, 140)
+rotation = 1.5708
+
+[node name="Right4" parent="Pasture/Fences" unique_id=1450055252 instance=ExtResource("5_fence")]
+position = Vector2(900, 164)
+rotation = 1.5708
+
+[node name="Right5" parent="Pasture/Fences" unique_id=2127351826 instance=ExtResource("5_fence")]
+position = Vector2(900, 188)
+rotation = 1.5708
+
+[node name="Right6" parent="Pasture/Fences" unique_id=493207915 instance=ExtResource("5_fence")]
+position = Vector2(900, 212)
+rotation = 1.5708
+
+[node name="Right7" parent="Pasture/Fences" unique_id=336504123 instance=ExtResource("5_fence")]
+position = Vector2(900, 236)
+rotation = 1.5708
+
+[node name="Cow1" parent="Pasture" unique_id=637985431 instance=ExtResource("6_cow")]
+position = Vector2(740, 150)
+
+[node name="Cow2" parent="Pasture" unique_id=1698739610 instance=ExtResource("6_cow")]
+position = Vector2(830, 196)
+
+[node name="Nature" type="Node2D" parent="." unique_id=1586513597]
+
+[node name="Pond" parent="Nature" unique_id=1629499599 instance=ExtResource("7_pond")]
+position = Vector2(780, 520)
+
+[node name="Trees" type="Node2D" parent="Nature" unique_id=1128927547]
+
+[node name="Tree1" parent="Nature/Trees" unique_id=200246321 instance=ExtResource("4_tree")]
+position = Vector2(340, 52)
+
+[node name="Tree2" parent="Nature/Trees" unique_id=2054222155 instance=ExtResource("4_tree")]
+position = Vector2(400, 44)
+
+[node name="Tree3" parent="Nature/Trees" unique_id=547297251 instance=ExtResource("4_tree")]
+position = Vector2(460, 56)
+
+[node name="Tree4" parent="Nature/Trees" unique_id=2138086626 instance=ExtResource("4_tree")]
+position = Vector2(520, 46)
+
+[node name="Tree5" parent="Nature/Trees" unique_id=321213736 instance=ExtResource("4_tree")]
+position = Vector2(576, 44)
+
+[node name="Tree6" parent="Nature/Trees" unique_id=621350586 instance=ExtResource("4_tree")]
+position = Vector2(620, 43)
+
+[node name="Tree7" parent="Nature/Trees" unique_id=1378212383 instance=ExtResource("4_tree")]
+position = Vector2(52, 54)
+
+[node name="Tree8" parent="Nature/Trees" unique_id=1417645547 instance=ExtResource("4_tree")]
+position = Vector2(44, 280)
+
+[node name="Tree9" parent="Nature/Trees" unique_id=1989551722 instance=ExtResource("4_tree")]
+position = Vector2(44, 340)
+
+[node name="Tree10" parent="Nature/Trees" unique_id=63509369 instance=ExtResource("4_tree")]
+position = Vector2(44, 400)
+
+[node name="Tree11" parent="Nature/Trees" unique_id=245302366 instance=ExtResource("4_tree")]
+position = Vector2(920, 300)
+
+[node name="Tree12" parent="Nature/Trees" unique_id=1289525676 instance=ExtResource("4_tree")]
+position = Vector2(920, 360)
+
+[node name="Tree13" parent="Nature/Trees" unique_id=1972707076 instance=ExtResource("4_tree")]
+position = Vector2(920, 420)
+
+[node name="Tree14" parent="Nature/Trees" unique_id=294654812 instance=ExtResource("4_tree")]
+position = Vector2(920, 460)
+
+[node name="Tree15" parent="Nature/Trees" unique_id=2110027211 instance=ExtResource("4_tree")]
+position = Vector2(380, 600)
+
+[node name="Tree16" parent="Nature/Trees" unique_id=419227837 instance=ExtResource("4_tree")]
+position = Vector2(440, 596)
+
+[node name="Tree17" parent="Nature/Trees" unique_id=1515833237 instance=ExtResource("4_tree")]
+position = Vector2(500, 604)
+
+[node name="Tree18" parent="Nature/Trees" unique_id=1412354414 instance=ExtResource("4_tree")]
+position = Vector2(560, 596)
+
+[node name="Tree19" parent="Nature/Trees" unique_id=58136503 instance=ExtResource("4_tree")]
+position = Vector2(620, 604)
+
+[node name="Tree20" parent="Nature/Trees" unique_id=1986284341 instance=ExtResource("4_tree")]
+position = Vector2(680, 600)
+
+[node name="Tree21" parent="Nature/Trees" unique_id=1424268099 instance=ExtResource("4_tree")]
+position = Vector2(380, 470)
+
+[node name="Tree22" parent="Nature/Trees" unique_id=2013980991 instance=ExtResource("4_tree")]
+position = Vector2(420, 530)
+
+[node name="Tree23" parent="Nature/Trees" unique_id=503564734 instance=ExtResource("4_tree")]
+position = Vector2(520, 480)
+
+[node name="Tree24" parent="Nature/Trees" unique_id=512019117 instance=ExtResource("4_tree")]
+position = Vector2(560, 540)
+
+[node name="Tree25" parent="Nature/Trees" unique_id=1626621753 instance=ExtResource("4_tree")]
+position = Vector2(600, 500)
+
+[node name="Tree26" parent="Nature/Trees" unique_id=347675811 instance=ExtResource("4_tree")]
+position = Vector2(690, 460)
+
+[node name="Tree27" parent="Nature/Trees" unique_id=562694982 instance=ExtResource("4_tree")]
+position = Vector2(860, 460)
+
+[node name="Tree28" parent="Nature/Trees" unique_id=1449820907 instance=ExtResource("4_tree")]
+position = Vector2(690, 600)
+
+[node name="Tree29" parent="Nature/Trees" unique_id=1568903138 instance=ExtResource("4_tree")]
+position = Vector2(870, 600)
+
+[node name="Tree30" parent="Nature/Trees" unique_id=923502668 instance=ExtResource("4_tree")]
+position = Vector2(300, 300)
+
+[node name="Tree31" parent="Nature/Trees" unique_id=193010366 instance=ExtResource("4_tree")]
+position = Vector2(300, 360)
+
+[node name="Tree32" parent="Nature/Trees" unique_id=1143126545 instance=ExtResource("4_tree")]
+position = Vector2(620, 300)
+
+[node name="Sign" parent="." unique_id=750592338 instance=ExtResource("2_sign")]
+position = Vector2(266, 215)
+message = "Welcome to Mr Taiyaki"
+
+[node name="Player" parent="." unique_id=1483610753 instance=ExtResource("1_player")]
+position = Vector2(175, 303)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1098837281]
+
+[node name="ControlsLabel" type="Label" parent="UI" unique_id=1858733354]
 offset_left = 4.0
+offset_top = 2.0
+offset_right = 200.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 8
+text = "WASD move  E interact  Shift+Scroll zoom"
+
+[node name="TitleLabel" type="Label" parent="UI" unique_id=1847001514]
+offset_left = 220.0
 offset_top = 2.0
 offset_right = 316.0
 offset_bottom = 18.0
-text = "WASD/Arrows move   E interact"
-metadata/_edit_use_anchors_ = true
+theme_override_font_sizes/font_size = 8
+text = "MR TAIYAKI"
+horizontal_alignment = 2
