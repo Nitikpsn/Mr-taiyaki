@@ -4,3 +4,15 @@
 
 # Local-only addons
 addons/godot_super-wakatime/
+# Godot cache
+.godot/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Editor files
+.DS_Store
+Thumbs.db
+
+
