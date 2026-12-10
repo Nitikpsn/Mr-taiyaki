@@ -35,7 +35,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	_update_interact_zone()
 	_update_direction_indicator()
-		 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		_try_interact()
@@ -57,14 +57,14 @@ func _change_zoom(amount: float) -> void:
 	new_zoom.x = clamp(new_zoom.x, 1.0, 4.0)
 	new_zoom.y = clamp(new_zoom.y, 1.0, 4.0)
 	camera.zoom = new_zoom
-		  
+
 func _try_interact() -> void:
 	var areas = interact_zone.get_overlapping_areas()
 	for area in areas:
 		if area.is_in_group("interactable") and area.has_method("interact"):
 			area.interact(self)
 			return
-								   
+
 	var bodies = interact_zone.get_overlapping_bodies()
 	for body in bodies:
 		if body.is_in_group("interactable") and body.has_method("interact"):
