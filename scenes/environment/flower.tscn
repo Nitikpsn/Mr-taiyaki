@@ -1,15 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b13evtfu1448p"]
 
-[node name="Flower" type="Node2D"]
+[node name="Flower" type="Node2D" unique_id=990842792]
 
-[node name="Stem" type="ColorRect" parent="."]
+[node name="Stem" type="ColorRect" parent="." unique_id=594380131]
 offset_left = -1.0
-offset_top = 0.0
 offset_right = 1.0
 offset_bottom = 6.0
 color = Color(0.25, 0.5, 0.22, 1)
 
-[node name="Petal" type="ColorRect" parent="."]
+[node name="Petal" type="ColorRect" parent="." unique_id=2066684244]
 offset_left = -3.0
 offset_top = -4.0
 offset_right = 3.0

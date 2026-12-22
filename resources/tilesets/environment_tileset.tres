@@ -1,6 +1,8 @@
-[gd_resource type="TileSet" format=3 uid="uid://oo276nn2xkg0"]
+[gd_resource type="TileSet" format=3 uid="uid://dgd0tvlbwk536"]
 
 [ext_resource type="Texture2D" uid="uid://dy8p8l7d866s" path="res://assets/sprites/environment_tiles.png" id="1_67su3"]
+[ext_resource type="Texture2D" uid="uid://c44wn5bs05htl" path="res://assets/sprites/water.png" id="2_myfnp"]
+[ext_resource type="Texture2D" uid="uid://uu3486yp5nti" path="res://assets/sprites/water_grass.png" id="3_a6c7c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_atba6"]
 texture = ExtResource("1_67su3")
@@ -68,5 +70,33 @@ texture = ExtResource("1_67su3")
 6:15/0 = 0
 7:15/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fvard"]
+texture = ExtResource("2_myfnp")
+0:0/animation_frame_0/duration = 0.22
+0:0/animation_frame_1/duration = 0.22
+0:0/animation_frame_2/duration = 0.22
+0:0/animation_frame_3/duration = 0.22
+0:0/animation_frame_4/duration = 0.22
+0:0/animation_frame_5/duration = 0.22
+0:0/animation_frame_6/duration = 0.22
+0:0/animation_frame_7/duration = 0.22
+0:0/animation_frame_8/duration = 0.06
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n7av6"]
+texture = ExtResource("3_a6c7c")
+0:0/animation_frame_0/duration = 0.22
+0:0/animation_frame_1/duration = 0.22
+0:0/animation_frame_2/duration = 0.22
+0:0/animation_frame_3/duration = 0.22
+0:0/animation_frame_4/duration = 0.22
+0:0/animation_frame_5/duration = 0.22
+0:0/animation_frame_6/duration = 0.22
+0:0/animation_frame_7/duration = 0.22
+0:0/animation_frame_8/duration = 0.06
+0:0/0 = 0
+
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_atba6")
+sources/1 = SubResource("TileSetAtlasSource_fvard")
+sources/2 = SubResource("TileSetAtlasSource_n7av6")
