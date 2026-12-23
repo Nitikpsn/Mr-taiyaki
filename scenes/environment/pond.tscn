@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://hi4b7oqogkrv"]
 
-[node name="Pond" type="StaticBody2D"]
+[node name="Pond" type="StaticBody2D" unique_id=362843252]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=134675443]
+position = Vector2(0, -8)
 polygon = PackedVector2Array(4, -54, 36, -54, 36, -40, 52, -40, 52, -24, 68, -24, 68, -8, 68, 8, 84, 8, 84, 24, 52, 24, 52, 40, 68, 40, 68, 56, 52, 56, 52, 70, 4, 70, 4, 56, -28, 56, -28, 40, -76, 40, -76, 24, -44, 24, -44, 8, -76, 8, -76, -8, -60, -8, -60, -24, -28, -24, -28, -40, 4, -40)

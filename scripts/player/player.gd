@@ -86,4 +86,4 @@ func _try_interact() -> void:
 	for body in bodies:
 		if body.is_in_group("interactable") and body.has_method("interact"):
 			body.interact(self)
-			return
+			return 

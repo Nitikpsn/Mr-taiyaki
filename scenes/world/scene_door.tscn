@@ -1,28 +1,29 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cnq2h1tcap3nx"]
 
-[ext_resource type="Script" path="res://scripts/systems/scene_door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://c1pvl8vwqg4kb" path="res://scripts/systems/scene_door.gd" id="1_door"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(20, 10)
 
-[node name="SceneDoor" type="Area2D"]
+[node name="SceneDoor" type="Area2D" unique_id=1657511835]
 script = ExtResource("1_door")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1126248202]
 offset_left = -10.0
 offset_top = -8.0
 offset_right = 10.0
 offset_bottom = 8.0
 color = Color(0.2, 0.2, 0.2, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1341418935]
+position = Vector2(-1, -1)
 shape = SubResource("RectangleShape2D_door")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=598759995]
 offset_left = -24.0
 offset_top = -24.0
 offset_right = 24.0
 offset_bottom = -8.0
+theme_override_font_sizes/font_size = 8
 text = "Door"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 8

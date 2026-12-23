@@ -1,12 +1,14 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://plwyi3o1rxjy"]
 
-[ext_resource type="Texture2D" uid="uid://br6qevjmg4lmn" path="res://assets/sprites/environment_outdoor.png" id="1_tex"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lcmnq"]
+load_path = "res://.godot/imported/environment_outdoor.png-ea442b5c40b6cc6e476385d9013060ce.ctex"
 
-[node name="GrassTuft" type="Node2D" groups=["scatter_blocker"]]
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="GrassTuft" type="Node2D" unique_id=1726808431 groups=["scatter_blocker"]]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2000580652]
 texture_filter = 1
-position = Vector2(-5, -12)
-texture = ExtResource("1_tex")
+position = Vector2(-5, -8)
+texture = SubResource("CompressedTexture2D_lcmnq")
+centered = false
 region_enabled = true
 region_rect = Rect2(67, 35, 10, 13)
-centered = false

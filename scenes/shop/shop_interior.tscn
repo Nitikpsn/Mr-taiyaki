@@ -1,8 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://co8c7tlpj0jad"]
 
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/world/scene_door.tscn" id="2_door"]
-[ext_resource type="Script" path="res://scripts/world/camera_limits.gd" id="3_camera"]
+[ext_resource type="PackedScene" uid="uid://it46rurb4lg0" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://cnq2h1tcap3nx" path="res://scenes/world/scene_door.tscn" id="2_door"]
+[ext_resource type="Script" uid="uid://bsxv0uxp6108i" path="res://scripts/world/camera_limits.gd" id="3_camera"]
+[ext_resource type="Script" uid="uid://budksqngjdgsg" path="res://scripts/systems/baking_machine.gd" id="4_machine"]
+[ext_resource type="Script" uid="uid://bb1wk7qrh5gc4" path="res://scripts/systems/counter.gd" id="5_counter"]
+[ext_resource type="Script" uid="uid://gioopgytgyrm" path="res://scripts/shop/shop_hud.gd" id="6_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtop"]
 size = Vector2(320, 16)
@@ -16,263 +19,266 @@ size = Vector2(36, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_counter"]
 size = Vector2(72, 18)
 
-[node name="ShopInterior" type="Node2D"]
+[node name="ShopInterior" type="Node2D" unique_id=1755143738]
 script = ExtResource("3_camera")
 right = 320
 bottom = 180
 
-[node name="Floor" type="ColorRect" parent="."]
+[node name="Floor" type="ColorRect" parent="." unique_id=517054256]
 offset_right = 320.0
 offset_bottom = 180.0
 color = Color(0.72, 0.6, 0.45, 1)
 
-[node name="FloorBoard1" type="ColorRect" parent="."]
+[node name="FloorBoard1" type="ColorRect" parent="." unique_id=769900081]
 offset_left = 16.0
 offset_top = 84.0
 offset_right = 304.0
 offset_bottom = 85.0
 color = Color(0.64, 0.52, 0.38, 1)
 
-[node name="FloorBoard2" type="ColorRect" parent="."]
+[node name="FloorBoard2" type="ColorRect" parent="." unique_id=18216334]
 offset_left = 16.0
 offset_top = 108.0
 offset_right = 304.0
 offset_bottom = 109.0
 color = Color(0.64, 0.52, 0.38, 1)
 
-[node name="FloorBoard3" type="ColorRect" parent="."]
+[node name="FloorBoard3" type="ColorRect" parent="." unique_id=1249632184]
 offset_left = 16.0
 offset_top = 132.0
 offset_right = 304.0
 offset_bottom = 133.0
 color = Color(0.64, 0.52, 0.38, 1)
 
-[node name="FloorBoard4" type="ColorRect" parent="."]
+[node name="FloorBoard4" type="ColorRect" parent="." unique_id=519244000]
 offset_left = 16.0
 offset_top = 156.0
 offset_right = 304.0
 offset_bottom = 157.0
 color = Color(0.64, 0.52, 0.38, 1)
 
-[node name="BackWall" type="ColorRect" parent="."]
+[node name="BackWall" type="ColorRect" parent="." unique_id=612112834]
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 304.0
 offset_bottom = 60.0
 color = Color(0.55, 0.38, 0.26, 1)
 
-[node name="BackWallTrim" type="ColorRect" parent="."]
+[node name="BackWallTrim" type="ColorRect" parent="." unique_id=900376526]
 offset_left = 16.0
 offset_top = 56.0
 offset_right = 304.0
 offset_bottom = 60.0
 color = Color(0.42, 0.28, 0.18, 1)
 
-[node name="WindowFrame" type="ColorRect" parent="."]
+[node name="WindowFrame" type="ColorRect" parent="." unique_id=98813075]
 offset_left = 32.0
 offset_top = 22.0
 offset_right = 92.0
 offset_bottom = 50.0
 color = Color(0.36, 0.24, 0.15, 1)
 
-[node name="WindowGlass" type="ColorRect" parent="."]
+[node name="WindowGlass" type="ColorRect" parent="." unique_id=1121906672]
 offset_left = 36.0
 offset_top = 26.0
 offset_right = 88.0
 offset_bottom = 46.0
 color = Color(0.62, 0.82, 0.9, 1)
 
-[node name="WindowBar" type="ColorRect" parent="."]
+[node name="WindowBar" type="ColorRect" parent="." unique_id=1854770875]
 offset_left = 61.0
 offset_top = 26.0
 offset_right = 63.0
 offset_bottom = 46.0
 color = Color(0.36, 0.24, 0.15, 1)
 
-[node name="Shelf" type="ColorRect" parent="."]
+[node name="Shelf" type="ColorRect" parent="." unique_id=1940888886]
 offset_left = 212.0
 offset_top = 36.0
 offset_right = 284.0
 offset_bottom = 40.0
 color = Color(0.4, 0.26, 0.16, 1)
 
-[node name="Jar1" type="ColorRect" parent="."]
+[node name="Jar1" type="ColorRect" parent="." unique_id=213833755]
 offset_left = 218.0
 offset_top = 26.0
 offset_right = 228.0
 offset_bottom = 36.0
 color = Color(0.85, 0.55, 0.3, 1)
 
-[node name="Jar2" type="ColorRect" parent="."]
+[node name="Jar2" type="ColorRect" parent="." unique_id=694312349]
 offset_left = 236.0
 offset_top = 28.0
 offset_right = 246.0
 offset_bottom = 36.0
 color = Color(0.55, 0.75, 0.45, 1)
 
-[node name="Jar3" type="ColorRect" parent="."]
+[node name="Jar3" type="ColorRect" parent="." unique_id=409259399]
 offset_left = 254.0
 offset_top = 29.0
 offset_right = 264.0
 offset_bottom = 36.0
 color = Color(0.9, 0.8, 0.4, 1)
 
-[node name="RoomLabel" type="Label" parent="."]
+[node name="RoomLabel" type="Label" parent="." unique_id=1743670991]
 offset_left = 120.0
 offset_top = 44.0
 offset_right = 200.0
 offset_bottom = 58.0
+theme_override_font_sizes/font_size = 8
 text = "SHOP INSIDE"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 8
 
-[node name="Rug" type="ColorRect" parent="."]
+[node name="Rug" type="ColorRect" parent="." unique_id=1261504124]
 offset_left = 128.0
 offset_top = 120.0
 offset_right = 192.0
 offset_bottom = 152.0
 color = Color(0.64, 0.28, 0.26, 1)
 
-[node name="RugInner" type="ColorRect" parent="."]
+[node name="RugInner" type="ColorRect" parent="." unique_id=922290352]
 offset_left = 132.0
 offset_top = 124.0
 offset_right = 188.0
 offset_bottom = 148.0
 color = Color(0.74, 0.36, 0.32, 1)
 
-[node name="Walls" type="Node2D" parent="."]
+[node name="Walls" type="Node2D" parent="." unique_id=1133666833]
 
-[node name="TopWall" type="StaticBody2D" parent="Walls"]
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=1893214549]
 position = Vector2(160, 8)
 
-[node name="ColorRect" type="ColorRect" parent="Walls/TopWall"]
+[node name="ColorRect" type="ColorRect" parent="Walls/TopWall" unique_id=735933405]
 offset_left = -160.0
 offset_top = -8.0
 offset_right = 160.0
 offset_bottom = 8.0
 color = Color(0.35, 0.25, 0.2, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=2125486242]
 shape = SubResource("RectangleShape2D_wtop")
 
-[node name="BottomWall" type="StaticBody2D" parent="Walls"]
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=1862328738]
 position = Vector2(160, 172)
 
-[node name="ColorRect" type="ColorRect" parent="Walls/BottomWall"]
+[node name="ColorRect" type="ColorRect" parent="Walls/BottomWall" unique_id=1656026141]
 offset_left = -160.0
 offset_top = -8.0
 offset_right = 160.0
 offset_bottom = 8.0
 color = Color(0.35, 0.25, 0.2, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=691286761]
 shape = SubResource("RectangleShape2D_wtop")
 
-[node name="LeftWall" type="StaticBody2D" parent="Walls"]
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=870664374]
 position = Vector2(8, 90)
 
-[node name="ColorRect" type="ColorRect" parent="Walls/LeftWall"]
+[node name="ColorRect" type="ColorRect" parent="Walls/LeftWall" unique_id=401625431]
 offset_left = -8.0
 offset_top = -74.0
 offset_right = 8.0
 offset_bottom = 74.0
 color = Color(0.35, 0.25, 0.2, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=1580138476]
 shape = SubResource("RectangleShape2D_wside")
 
-[node name="RightWall" type="StaticBody2D" parent="Walls"]
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1984624135]
 position = Vector2(312, 90)
 
-[node name="ColorRect" type="ColorRect" parent="Walls/RightWall"]
+[node name="ColorRect" type="ColorRect" parent="Walls/RightWall" unique_id=816321604]
 offset_left = -8.0
 offset_top = -74.0
 offset_right = 8.0
 offset_bottom = 74.0
 color = Color(0.35, 0.25, 0.2, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=1552451849]
 shape = SubResource("RectangleShape2D_wside")
 
-[node name="BakingMachine" type="StaticBody2D" parent="."]
+[node name="BakingMachine" type="StaticBody2D" parent="." unique_id=2126135781 groups=["interactable"]]
 position = Vector2(80, 88)
+script = ExtResource("4_machine")
 
-[node name="Body" type="ColorRect" parent="BakingMachine"]
+[node name="Body" type="ColorRect" parent="BakingMachine" unique_id=1176448780]
 offset_left = -18.0
 offset_top = -12.0
 offset_right = 18.0
 offset_bottom = 12.0
 color = Color(0.6, 0.6, 0.65, 1)
 
-[node name="Tray" type="ColorRect" parent="BakingMachine"]
+[node name="Tray" type="ColorRect" parent="BakingMachine" unique_id=25255339]
 offset_left = -12.0
 offset_top = -6.0
 offset_right = 12.0
 offset_bottom = 2.0
 color = Color(0.3, 0.3, 0.34, 1)
 
-[node name="Heat" type="ColorRect" parent="BakingMachine"]
+[node name="Heat" type="ColorRect" parent="BakingMachine" unique_id=317935113]
 offset_left = -8.0
 offset_top = 5.0
 offset_right = 8.0
 offset_bottom = 9.0
 color = Color(0.85, 0.35, 0.2, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BakingMachine"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BakingMachine" unique_id=216980285]
 shape = SubResource("RectangleShape2D_machine")
 
-[node name="Label" type="Label" parent="BakingMachine"]
+[node name="Label" type="Label" parent="BakingMachine" unique_id=1389620629]
 offset_left = -30.0
 offset_top = -28.0
 offset_right = 30.0
 offset_bottom = -12.0
+theme_override_font_sizes/font_size = 8
 text = "BAKING MACHINE"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 8
 
-[node name="Counter" type="StaticBody2D" parent="."]
+[node name="Counter" type="StaticBody2D" parent="." unique_id=1199168288 groups=["interactable"]]
 position = Vector2(200, 116)
+script = ExtResource("5_counter")
 
-[node name="Top" type="ColorRect" parent="Counter"]
+[node name="Top" type="ColorRect" parent="Counter" unique_id=1005067144]
 offset_left = -36.0
 offset_top = -9.0
 offset_right = 36.0
 offset_bottom = 9.0
 color = Color(0.6, 0.42, 0.28, 1)
 
-[node name="Front" type="ColorRect" parent="Counter"]
+[node name="Front" type="ColorRect" parent="Counter" unique_id=580067199]
 offset_left = -36.0
 offset_top = 9.0
 offset_right = 36.0
 offset_bottom = 15.0
 color = Color(0.48, 0.32, 0.2, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Counter"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Counter" unique_id=1692122392]
 shape = SubResource("RectangleShape2D_counter")
 
-[node name="Label" type="Label" parent="Counter"]
+[node name="Label" type="Label" parent="Counter" unique_id=1769251355]
 offset_left = -36.0
 offset_top = -25.0
 offset_right = 36.0
 offset_bottom = -9.0
+theme_override_font_sizes/font_size = 8
 text = "COUNTER"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 8
 
-[node name="ExitDoor" parent="." instance=ExtResource("2_door")]
+[node name="ExitDoor" parent="." unique_id=1164148518 instance=ExtResource("2_door")]
 position = Vector2(160, 156)
 target_scene = "res://scenes/world/test_map.tscn"
 door_name = "EXIT"
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(160, 120)
+[node name="Player" parent="." unique_id=272317759 instance=ExtResource("1_player")]
+position = Vector2(160, 136)
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1174264697]
 
-[node name="Label" type="Label" parent="UI"]
+[node name="Label" type="Label" parent="UI" unique_id=708610683]
 offset_left = 4.0
 offset_top = 2.0
 offset_right = 316.0
 offset_bottom = 18.0
-text = "Walk into EXIT to go outside"
 theme_override_font_sizes/font_size = 8
+text = "E: interact    Taiyaki: 0    Coins: 0"
+script = ExtResource("6_hud")
