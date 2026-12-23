@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" uid="uid://br6qevjmg4lmn" path="res://assets/sprites/environment_outdoor.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop"]
+size = Vector2(14, 8)
+
+[node name="Rock" type="StaticBody2D" groups=["scatter_blocker"]]
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-8, -14)
+texture = ExtResource("1_tex")
+region_enabled = true
+region_rect = Rect2(192, 33, 16, 15)
+centered = false
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_prop")

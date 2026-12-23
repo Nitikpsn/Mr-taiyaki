@@ -1,37 +1,18 @@
-[gd_scene format=3 uid="uid://5hbd3frk6utc"]
+[gd_scene load_steps=3 format=3 uid="uid://5hbd3frk6utc"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fence"]
+[ext_resource type="Texture2D" uid="uid://br6qevjmg4lmn" path="res://assets/sprites/environment_outdoor.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop"]
 size = Vector2(24, 8)
 
-[node name="FenceSegment" type="StaticBody2D" unique_id=2015302828]
-
-[node name="PostLeft" type="ColorRect" parent="." unique_id=391955440]
-offset_left = -12.0
-offset_top = -6.0
-offset_right = -8.0
-offset_bottom = 6.0
-color = Color(0.5, 0.37, 0.2, 1)
-
-[node name="PostRight" type="ColorRect" parent="." unique_id=2052060792]
-offset_left = 8.0
-offset_top = -6.0
-offset_right = 12.0
-offset_bottom = 6.0
-color = Color(0.5, 0.37, 0.2, 1)
-
-[node name="RailTop" type="ColorRect" parent="." unique_id=682345842]
-offset_left = -12.0
-offset_top = -4.0
-offset_right = 12.0
-offset_bottom = -1.0
-color = Color(0.62, 0.47, 0.28, 1)
-
-[node name="RailBottom" type="ColorRect" parent="." unique_id=2092984739]
-offset_left = -12.0
-offset_top = 2.0
-offset_right = 12.0
-offset_bottom = 5.0
-color = Color(0.62, 0.47, 0.28, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1020210580]
-shape = SubResource("RectangleShape2D_fence")
+[node name="FenceSegment" type="StaticBody2D" groups=["scatter_blocker"]]
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-13, -15)
+texture = ExtResource("1_tex")
+region_enabled = true
+region_rect = Rect2(195, 80, 26, 16)
+centered = false
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop")

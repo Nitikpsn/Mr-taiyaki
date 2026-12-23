@@ -8,6 +8,8 @@ extends Node2D
 func _ready() -> void:
 	var player = get_node_or_null("Player")
 	if player == null:
+		player = get_node_or_null("World/Player")
+	if player == null:
 		return
 	var camera = player.get_node_or_null("Camera2D")
 	if camera == null:

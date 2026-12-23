@@ -5,6 +5,7 @@ extends CharacterBody2D
 var facing: Vector2 = Vector2.DOWN
 var state: String = "idle"
 
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite
 @onready var interact_zone: Area2D = $InteractZone
 @onready var direction_indicator = $DirectionIndicator
 @onready var camera: Camera2D = $Camera2D
@@ -12,6 +13,7 @@ var state: String = "idle"
 func _ready() -> void:
 	_update_interact_zone()
 	_update_direction_indicator()
+	_update_animation()
 
 func _physics_process(_delta: float) -> void:
 	var direction = Vector2.ZERO
@@ -35,6 +37,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	_update_interact_zone()
 	_update_direction_indicator()
+	_update_animation()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
@@ -51,6 +54,20 @@ func _update_interact_zone() -> void:
 
 func _update_direction_indicator() -> void:
 	direction_indicator.position = Vector2(-3, -3) + facing * 8.0
+
+func _update_animation() -> void:
+	var direction_name := "down"
+	if facing == Vector2.UP:
+		direction_name = "up"
+	elif facing == Vector2.LEFT:
+		direction_name = "left"
+	elif facing == Vector2.RIGHT:
+		direction_name = "right"
+
+	var animation_name := "%s_%s" % [state, direction_name]
+	animated_sprite.flip_h = facing == Vector2.RIGHT
+	if animated_sprite.animation != animation_name or not animated_sprite.is_playing():
+		animated_sprite.play(animation_name)
 
 func _change_zoom(amount: float) -> void:
 	var new_zoom = camera.zoom + Vector2(amount, amount)

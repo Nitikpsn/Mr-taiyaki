@@ -11,4 +11,6 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and target_scene != "":
-		get_tree().change_scene_to_file(target_scene)
+		# Defer scene swaps out of the physics callback to avoid removing
+		# the door's CollisionObject2D while physics is still flushing queries.
+		get_tree().call_deferred("change_scene_to_file", target_scene)

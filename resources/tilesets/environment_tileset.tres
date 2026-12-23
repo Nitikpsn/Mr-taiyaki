@@ -1,8 +1,12 @@
-[gd_resource type="TileSet" format=3 uid="uid://dgd0tvlbwk536"]
+[gd_resource type="TileSet" format=3]
 
-[ext_resource type="Texture2D" uid="uid://dy8p8l7d866s" path="res://assets/sprites/environment_tiles.png" id="1_67su3"]
-[ext_resource type="Texture2D" uid="uid://c44wn5bs05htl" path="res://assets/sprites/water.png" id="2_myfnp"]
-[ext_resource type="Texture2D" uid="uid://uu3486yp5nti" path="res://assets/sprites/water_grass.png" id="3_a6c7c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment_tiles.png" id="1_67su3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/water.png" id="2_myfnp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/water_grass.png" id="3_a6c7c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/water_phase_b.png" id="4_onorq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/water_phase_c.png" id="5_kxjih"]
+[ext_resource type="Texture2D" path="res://assets/sprites/water_grass_phase_b.png" id="6_0rau6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/water_grass_phase_c.png" id="7_4maf6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_atba6"]
 texture = ExtResource("1_67su3")
@@ -70,7 +74,7 @@ texture = ExtResource("1_67su3")
 6:15/0 = 0
 7:15/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fvard"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1gwxn"]
 texture = ExtResource("2_myfnp")
 0:0/animation_frame_0/duration = 0.22
 0:0/animation_frame_1/duration = 0.22
@@ -83,8 +87,60 @@ texture = ExtResource("2_myfnp")
 0:0/animation_frame_8/duration = 0.06
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n7av6"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_frgot"]
 texture = ExtResource("3_a6c7c")
+0:0/animation_frame_0/duration = 0.22
+0:0/animation_frame_1/duration = 0.22
+0:0/animation_frame_2/duration = 0.22
+0:0/animation_frame_3/duration = 0.22
+0:0/animation_frame_4/duration = 0.22
+0:0/animation_frame_5/duration = 0.22
+0:0/animation_frame_6/duration = 0.22
+0:0/animation_frame_7/duration = 0.22
+0:0/animation_frame_8/duration = 0.06
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cv10s"]
+texture = ExtResource("4_onorq")
+0:0/animation_frame_0/duration = 0.22
+0:0/animation_frame_1/duration = 0.22
+0:0/animation_frame_2/duration = 0.22
+0:0/animation_frame_3/duration = 0.22
+0:0/animation_frame_4/duration = 0.22
+0:0/animation_frame_5/duration = 0.22
+0:0/animation_frame_6/duration = 0.22
+0:0/animation_frame_7/duration = 0.22
+0:0/animation_frame_8/duration = 0.06
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ac5xs"]
+texture = ExtResource("5_kxjih")
+0:0/animation_frame_0/duration = 0.22
+0:0/animation_frame_1/duration = 0.22
+0:0/animation_frame_2/duration = 0.22
+0:0/animation_frame_3/duration = 0.22
+0:0/animation_frame_4/duration = 0.22
+0:0/animation_frame_5/duration = 0.22
+0:0/animation_frame_6/duration = 0.22
+0:0/animation_frame_7/duration = 0.22
+0:0/animation_frame_8/duration = 0.06
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qutbd"]
+texture = ExtResource("6_0rau6")
+0:0/animation_frame_0/duration = 0.22
+0:0/animation_frame_1/duration = 0.22
+0:0/animation_frame_2/duration = 0.22
+0:0/animation_frame_3/duration = 0.22
+0:0/animation_frame_4/duration = 0.22
+0:0/animation_frame_5/duration = 0.22
+0:0/animation_frame_6/duration = 0.22
+0:0/animation_frame_7/duration = 0.22
+0:0/animation_frame_8/duration = 0.06
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_10opj"]
+texture = ExtResource("7_4maf6")
 0:0/animation_frame_0/duration = 0.22
 0:0/animation_frame_1/duration = 0.22
 0:0/animation_frame_2/duration = 0.22
@@ -98,5 +154,9 @@ texture = ExtResource("3_a6c7c")
 
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_atba6")
-sources/1 = SubResource("TileSetAtlasSource_fvard")
-sources/2 = SubResource("TileSetAtlasSource_n7av6")
+sources/1 = SubResource("TileSetAtlasSource_1gwxn")
+sources/2 = SubResource("TileSetAtlasSource_frgot")
+sources/3 = SubResource("TileSetAtlasSource_cv10s")
+sources/4 = SubResource("TileSetAtlasSource_ac5xs")
+sources/5 = SubResource("TileSetAtlasSource_qutbd")
+sources/6 = SubResource("TileSetAtlasSource_10opj")

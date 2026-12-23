@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" uid="uid://br6qevjmg4lmn" path="res://assets/sprites/environment_outdoor.png" id="1_tex"]
+
+[node name="Pebble" type="Node2D" groups=["scatter_blocker"]]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-6, -9)
+texture = ExtResource("1_tex")
+region_enabled = true
+region_rect = Rect2(210, 22, 13, 10)
+centered = false

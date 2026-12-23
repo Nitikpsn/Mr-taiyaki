@@ -1,24 +1,18 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
-size = Vector2(20, 16)
+[ext_resource type="Texture2D" uid="uid://br6qevjmg4lmn" path="res://assets/sprites/environment_outdoor.png" id="1_tex"]
 
-[node name="Tree" type="StaticBody2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop"]
+size = Vector2(18, 12)
 
-[node name="Trunk" type="ColorRect" parent="."]
-offset_left = -3.0
-offset_top = 2.0
-offset_right = 3.0
-offset_bottom = 12.0
-color = Color(0.42, 0.29, 0.16, 1)
-
-[node name="Leaves" type="ColorRect" parent="."]
-offset_left = -12.0
-offset_top = -14.0
-offset_right = 12.0
-offset_bottom = 6.0
-color = Color(0.18, 0.48, 0.22, 1)
-
+[node name="Tree" type="StaticBody2D" groups=["scatter_blocker"]]
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-17, -44)
+texture = ExtResource("1_tex")
+region_enabled = true
+region_rect = Rect2(7, 67, 35, 44)
+centered = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 2)
-shape = SubResource("RectangleShape2D_tree")
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop")
