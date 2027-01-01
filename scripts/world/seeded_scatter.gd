@@ -101,3 +101,4 @@ func _is_blocked(candidate: Vector2, blocked_layers: Array[TileMapLayer], blocke
 		if other.distance_to(candidate) < min_spacing:
 			return true
 	return false
+	

@@ -12,8 +12,9 @@ func _ready() -> void:
 func interact(_player) -> void:
 	_msg_id += 1
 	var id := _msg_id
-	if Game.sell_taiyaki(price):
-		label.text = "SOLD +%d" % price
+	var total := Game.sell_price(price)
+	if Game.sell_taiyaki(total):
+		label.text = "SOLD +%d" % total
 	else:
 		label.text = "NO TAIYAKI"
 	await get_tree().create_timer(1.0).timeout

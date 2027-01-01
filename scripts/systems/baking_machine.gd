@@ -1,7 +1,5 @@
 extends StaticBody2D
 
-@export var bake_time := 2.5
-
 @onready var label: Label = $Label
 
 var busy := false
@@ -15,15 +13,16 @@ func interact(_player) -> void:
 		return
 	if baked:
 		baked = false
-		label.text = "GOT TAIYAKI +1"
-		Game.add_taiyaki()
+		var amount = Game.bake_amount()
+		label.text = "GOT TAIYAKI +%d" % amount
+		Game.add_taiyaki(amount)
 		await get_tree().create_timer(0.8).timeout
 		if is_inside_tree() and not busy and not baked:
 			label.text = "BAKING MACHINE"
 		return
 	busy = true
 	label.text = "BAKING..."
-	await get_tree().create_timer(bake_time).timeout
+	await get_tree().create_timer(Game.bake_time()).timeout
 	if not is_inside_tree():
 		return
 	busy = false

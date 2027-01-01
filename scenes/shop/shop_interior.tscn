@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://budksqngjdgsg" path="res://scripts/systems/baking_machine.gd" id="4_machine"]
 [ext_resource type="Script" uid="uid://bb1wk7qrh5gc4" path="res://scripts/systems/counter.gd" id="5_counter"]
 [ext_resource type="Script" uid="uid://gioopgytgyrm" path="res://scripts/shop/shop_hud.gd" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/shop/upgrade_station.tscn" id="7_upgrade"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtop"]
 size = Vector2(320, 16)
@@ -264,6 +265,21 @@ theme_override_font_sizes/font_size = 8
 text = "COUNTER"
 horizontal_alignment = 1
 
+[node name="OvenUpgrade" parent="." instance=ExtResource("7_upgrade")]
+position = Vector2(274, 76)
+upgrade_id = "oven"
+title = "OVEN"
+
+[node name="RecipeUpgrade" parent="." instance=ExtResource("7_upgrade")]
+position = Vector2(274, 106)
+upgrade_id = "recipe"
+title = "RECIPE"
+
+[node name="TrayUpgrade" parent="." instance=ExtResource("7_upgrade")]
+position = Vector2(274, 136)
+upgrade_id = "tray"
+title = "TRAY"
+
 [node name="ExitDoor" parent="." unique_id=1164148518 instance=ExtResource("2_door")]
 position = Vector2(160, 156)
 target_scene = "res://scenes/world/test_map.tscn"
@@ -278,7 +294,7 @@ position = Vector2(160, 136)
 offset_left = 4.0
 offset_top = 2.0
 offset_right = 316.0
-offset_bottom = 18.0
+offset_bottom = 30.0
 theme_override_font_sizes/font_size = 8
 text = "E: interact    Taiyaki: 0    Coins: 0"
 script = ExtResource("6_hud")
